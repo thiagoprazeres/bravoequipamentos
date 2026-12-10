@@ -1,9 +1,11 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
 [build]
   command = "ng build --configuration production"
   publish = "dist/bravoequipamentos/browser"
 
 [build.environment]
-  NODE_VERSION = "20"
+  NODE_VERSION = "24"
 
 # Allow Netlify Image CDN to optimize images from the origin domain
 [images]

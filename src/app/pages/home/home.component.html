@@ -3,15 +3,18 @@
        HERO
   ═══════════════════════════════════════════ -->
   <section class="relative min-h-screen flex items-center overflow-hidden bg-bravo-navy">
-    <img
-      src="/images/hero-bg.webp"
-      alt=""
-      aria-hidden="true"
-      class="absolute inset-0 w-full h-full object-cover object-center scale-110 will-change-transform"
-      [style.transform]="'scale(1.1) translateY(' + parallaxOffset() + 'px)'"
-      loading="eager"
-      fetchpriority="high"
-    />
+    <picture>
+      <source media="(width < 64rem)" srcset="/images/hero-bg-mobile.webp" />
+      <img
+        src="/images/hero-bg-desktop.webp"
+        alt=""
+        aria-hidden="true"
+        class="absolute inset-0 w-full h-full object-cover object-center scale-110 will-change-transform"
+        [style.transform]="'scale(1.1) translateY(' + parallaxOffset() + 'px)'"
+        loading="eager"
+        fetchpriority="high"
+      />
+    </picture>
     <div
       class="absolute inset-0 bg-linear-to-br from-bravo-navy/90 via-bravo-navy/80 to-bravo-navy/60"
     ></div>
@@ -97,13 +100,21 @@
       >
         <div class="relative w-full max-w-lg">
           <div class="absolute -inset-4 bg-bravo-yellow/10 rounded-2xl blur-2xl"></div>
-          <img
-            src="/images/005.webp"
-            alt="Containers Bravo Equipamentos"
-            class="relative rounded-xl shadow-2xl w-full object-cover border border-white/10"
-            loading="eager"
-            fetchpriority="high"
-          />
+          <picture>
+            <source
+              media="(width >= 64rem)"
+              srcset="/images/005-640.webp 640w, /images/005-1024.webp 1024w"
+              sizes="(width >= 70rem) 512px, calc(50vw - 3rem)"
+            />
+            <img
+              src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+              alt="Containers Bravo Equipamentos"
+              width="1024"
+              height="1536"
+              class="relative rounded-xl shadow-2xl w-full object-cover border border-white/10"
+              decoding="async"
+            />
+          </picture>
         </div>
       </div>
     </div>
@@ -327,6 +338,8 @@
               <img
                 [src]="type.image"
                 [alt]="type.name"
+                loading="lazy"
+                decoding="async"
                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
               />
             </div>

@@ -10,8 +10,8 @@ Site institucional da **Bravo Equipamentos**, empresa de locação e venda de co
 
 | Camada | Tecnologia |
 |---|---|
-| Framework | Angular 21 (standalone, SSR) |
-| Linguagem | TypeScript 5.9 |
+| Framework | Angular 22.3.2 (standalone), com CLI, build e SSR 22.3.1 |
+| Linguagem | TypeScript 6.0 |
 | Estilização | Tailwind CSS v4 |
 | Ícones | lucide-angular |
 | Formulários | Reactive Forms (`@angular/forms`) |
@@ -39,16 +39,41 @@ Site institucional da **Bravo Equipamentos**, empresa de locação e venda de co
 
 ## Qualidade
 
-| Categoria | Score (Lighthouse) |
-|---|---|
-| Acessibilidade | **100** |
-| SEO | **100** |
-| Boas Práticas | **100** |
-| Performance | **88** |
+### Performance em produção
 
-> **Performance:** todas as imagens estão locais em `/public/images/` no formato WebP (convertidas com `cwebp` q85, pós-processadas com auto-levels + unsharp mask via Pillow). Os 87 logos de clientes foram autocropados (sem espaço em branco excessivo). O LCP deve situar-se em ~1–1,5 s em produção. Medir com [PageSpeed Insights](https://pagespeed.web.dev) após o deploy.
+Medição em **10/12/2026** na home de [bravoequipamentos.com](https://bravoequipamentos.com/), que servia Angular **21.2.7** na data. Uma execução local do Lighthouse CLI **13.8.0** por perfil, com as configurações padrão de celular e desktop.
 
-### Lighthouse — Antes × Depois
+| Métrica | Celular simulado | Desktop simulado |
+|---|---:|---:|
+| Performance (0–100) | 79 | 97 |
+| LCP | 5,79 s | 1,22 s |
+| CLS | 0,000 | 0,018 |
+| FCP | 1,00 s | 0,26 s |
+| TBT | 44 ms | 0 ms |
+| Acessibilidade (0–100) | 96 | 92 |
+| Boas práticas (0–100) | 100 | 100 |
+| SEO (0–100) | 100 | 100 |
+
+O LCP no celular simulado ficou acima do limiar de 4 s. Em uma navegação adicional com o Chrome DevTools, sem cache e sem limitação de rede ou CPU, o LCP foi de 1,07 s. O elemento de LCP foi `/images/hero-bg.webp` (605 kB), cujo carregamento ocupou 913 ms no trace. O Lighthouse estimou uma redução de aproximadamente 522 KiB nessa imagem no perfil móvel. O Chrome DevTools indicou ausência de dados de campo do CrUX para a URL. [Limiares de Web Vitals](https://web.dev/articles/vitals)
+
+Para reproduzir com Chrome instalado, use o perfil padrão para celular e adicione `--preset=desktop` para desktop.
+
+```bash
+npx --yes lighthouse@13.8.0 https://bravoequipamentos.com/ --chrome-flags="--headless"
+```
+
+### Otimização da home em build local
+
+A home passou a carregar um fundo WebP de 52 kB no celular e de 169 kB no desktop. A foto lateral tem versões responsivas e só é baixada no desktop. As fotos do catálogo são carregadas à medida que se aproximam da área visível.
+
+Comparação com Lighthouse CLI 13.8.0 em 10/12/2026, usando builds Angular 22.3.2 servidos localmente com gzip para HTML, CSS e JS. Uma execução por perfil antes da otimização e duas após.
+
+| Perfil | Performance antes → depois | LCP antes → depois |
+|---|---:|---:|
+| Celular simulado | 75 → 100 | 10,66 s → 1,66 s nas duas execuções |
+| Desktop simulado | 92 → 100 | 1,87 s → 0,73–0,75 s |
+
+### Lighthouse — Comparativo histórico
 
 | Categoria | bravoequipamentos.com (antes) | bravoequipamentos.netlify.app (depois) | Δ |
 |---|---|---|---|
@@ -85,6 +110,8 @@ Site institucional da **Bravo Equipamentos**, empresa de locação e venda de co
 ---
 
 ## Desenvolvimento
+
+Use Node.js 24.15 ou posterior na série 24. As demais versões compatíveis estão na documentação do Angular. [Compatibilidade de versões](https://angular.dev/reference/versions)
 
 ```bash
 # Instalar dependências
